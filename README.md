@@ -123,7 +123,7 @@ bun run test
 Built with React, TypeScript, Tailwind CSS, TanStack Start and Leaflet, with
 OpenStreetMap tiles. Annotations are stored in Lovable Cloud.
 
-The prototype was built with Lovable; further development uses Claude Code.
+Built with AI-assisted tools (Lovable for the prototype, Claude Code for further development).
 
 ## Sources
 
