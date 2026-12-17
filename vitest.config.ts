@@ -10,6 +10,8 @@ export default defineConfig({
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
   },
+  // Font stylesheets are imported from node_modules, which can live outside the project root.
+  server: { fs: { strict: false } },
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },
   },
