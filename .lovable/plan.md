@@ -36,13 +36,13 @@ An open, citizen-annotated observatory of Greek wildfires that shows how the sam
 ### 4. About page (/about)
 - What the project is, the problem (one fire, many sizes), how it works, and the principles.
 - "Planned co-design" section: groups will be invited; no partnership is claimed.
-- Privacy line: "No accounts, no emails, no tracking. The name field is optional."
+- Privacy line: "No accounts, no emails, no cookies or analytics. The name field is optional."
 - Licences: code under MIT, annotations under CC BY 4.0.
 - Mozilla Foundation Fellowship credit line and the data sources list.
 
 ### Across the app
 - Header with navigation and an EN / EL switch; all labels translated into Greek, choice remembered on the device.
-- Footer: "Open source prototype. Code and annotations will be openly licensed."
+- Footer: "Open source prototype. Code: MIT · Annotations: CC BY 4.0"
 - Look: dark charcoal with ember orange and amber accents, muted blue-grey for neutral controls, serif headings and clean sans-serif UI text, high contrast, fully keyboard-usable.
 - LICENSE file (MIT) for the code; annotations stay CC BY 4.0.
 - README with the concept, the data-source plan and the roadmap (Go backend with real GeoJSON ingestion, co-designed review rules, bilingual docs).
