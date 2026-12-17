@@ -3,7 +3,7 @@
 An open, citizen-annotated observatory of Greek wildfires. A civic-tech and
 art-science prototype, not a commercial product.
 
-**Live demo:** [evros-fireline-atlas.lovable.app](https://evros-fireline-atlas.lovable.app)  
+**Live demo:** [fire-blind-spots.lovable.app](https://fire-blind-spots.lovable.app)  
 **Status:** early prototype with illustrative placeholder data  
 **Map view:** Evros 2023 with sources compared
 
