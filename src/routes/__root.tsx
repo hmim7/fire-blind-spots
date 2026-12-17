@@ -11,7 +11,17 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+// Fonts are self-hosted (no third-party font requests) and linked as their own
+// stylesheets so the font file URLs inside them resolve.
+import plex400 from "@fontsource/ibm-plex-sans/400.css?url";
+import plex500 from "@fontsource/ibm-plex-sans/500.css?url";
+import plex600 from "@fontsource/ibm-plex-sans/600.css?url";
+import literata from "@fontsource-variable/literata/index.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import { Toaster } from "@/components/ui/sonner";
+import { LanguageProvider } from "@/i18n/LanguageProvider";
 
 function NotFoundComponent() {
   return (
@@ -75,26 +85,34 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
+    // Each content route, / included, sets its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Fire Blind Spots" },
+      {
+        name: "description",
+        content: "An open, citizen-annotated observatory of Greek wildfires.",
+      },
+      { name: "author", content: "Fire Blind Spots" },
+      { property: "og:title", content: "Fire Blind Spots" },
+      {
+        property: "og:description",
+        content: "An open, citizen-annotated observatory of Greek wildfires.",
+      },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "stylesheet", href: plex400 },
+      { rel: "stylesheet", href: plex500 },
+      { rel: "stylesheet", href: plex600 },
+      { rel: "stylesheet", href: literata },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -123,8 +141,17 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <LanguageProvider>
+        <div className="flex h-dvh flex-col bg-background text-foreground">
+          <SiteHeader />
+          <main id="main" className="min-h-0 flex-1 overflow-y-auto">
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <Outlet />
+          </main>
+          <SiteFooter />
+        </div>
+        <Toaster />
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }

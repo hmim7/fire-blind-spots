@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All fire and source data is read through `getFires()` in `src/data/fires.ts` (GeoJSON-shaped); components never import fire data directly. Why: a Go backend serving GeoJSON will replace that function.
+- Every user-facing string lives in `src/i18n/translations.ts` in both `en` and `el`; data text uses the `Localized` type. Why: the interface is bilingual.
+- Leaflet code stays in `src/components/map/FireMap.tsx`, loaded with `React.lazy` behind `ClientOnly`. Why: Leaflet cannot run during server rendering.
+- Visitors write annotations through the browser client under access rules; review reads and decisions go through server functions in `src/lib/review.functions.ts`, each checking the `REVIEW_PASSCODE` secret first. Why: pending rows must never be readable from the browser.
+- Fonts are self-hosted via `@fontsource` and no analytics or third-party scripts are added. Why: the app promises no cookies or analytics.

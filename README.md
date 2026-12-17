@@ -1,29 +1,100 @@
-# Welcome to your Lovable project
+# Fire Blind Spots
 
-This project was built with [Lovable](https://lovable.dev).
+An open, citizen-annotated observatory of Greek wildfires. A civic-tech and
+art-science prototype, not a commercial product.
 
-## Build with Lovable
+## Concept
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+The same wildfire has different sizes depending on who measured it. The August
+2023 Evros wildfire was reported as:
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+| Source | Reported area | When |
+| --- | --- | --- |
+| Copernicus EMS | over 81,000 ha | 28 Aug 2023, during the fire |
+| OECD | 93,880 ha | report, no perimeter; date to be added |
+| EFFIS | 96,610 ha | date to be added |
+
+Fire Blind Spots makes this disagreement visible instead of hiding it, and lets
+people who lived the fire (residents, volunteer firefighters, ecologists,
+shepherds) annotate what satellites and official records missed.
+
+## What the prototype does
+
+- **Map**: pick a fire (Evros 2023, North Evia 2021), switch sources on and off
+  and overlay them.
+- **Sources compared**: per source, the area, measurement date, spatial
+  resolution, method and an uncertainty note, plus a bar comparison.
+- **Blind spots**: community annotations, each labelled as Measurement, Lived /
+  situated knowledge, Interpretation or Speculation.
+- **Review** (`/review`): a passcode-protected moderation queue. New annotations
+  are pending and only approved ones are public.
+- **About** (`/about`): the project, its principles and credits.
+- English and Greek interface.
+
+## Honesty rules
+
+- Shapes on the map are **illustrative placeholders**, not official perimeters,
+  and are labelled as such everywhere.
+- Every number has a source and a date. Unknown values read "to be added";
+  nothing is estimated or invented.
+- Example annotations are flagged "Example" and are not real reports.
+- No partnership is claimed. Co-design with volunteer forest-protection groups
+  and ecologists is planned, not agreed.
+- No accounts, no emails, no cookies or analytics. The name field is optional.
+
+## Data-source plan
+
+| Source | What it will provide | Status |
+| --- | --- | --- |
+| Copernicus EMS (rapid mapping) | Perimeters mapped during activations | Placeholder shape |
+| EFFIS | Burned-area perimeters | Placeholder shape |
+| FireHub / BEYOND (NOA) | Hotspot detections | Placeholder points |
+| data.gov.gr Fire Service records | Ground reports | Placeholder shape |
+| OECD | Reported figure only, no perimeter | Figure for Evros 2023 |
+
+All fire and source data sits behind one function, `getFires()` in
+`src/data/fires.ts`, which returns GeoJSON-shaped geometry. Replacing its body
+with a request to a backend is the only change the interface needs.
+
+## Roadmap
+
+1. **Go backend with real GeoJSON ingestion**: fetch and normalise perimeters
+   and hotspots from Copernicus EMS, EFFIS, FireHub / BEYOND and data.gov.gr,
+   serve them as GeoJSON, and replace the placeholder data behind `getFires()`.
+2. **Review rules co-designed with communities**: invite volunteer
+   forest-protection groups and ecologists to shape the annotation schema and
+   the moderation rules, and replace the prototype passcode with real reviewer
+   accounts.
+3. **Bilingual docs**: documentation and contribution guides in Greek and
+   English.
+
+## Project layout
+
+- `src/data/fires.ts`: sources, fires and `getFires()`
+- `src/data/exampleAnnotations.ts`: flagged example annotations
+- `src/i18n/translations.ts`: English and Greek interface text
+- `src/routes/`: the Map (`index.tsx`), Review and About pages
+- `src/components/map/`: map, layer panel, comparison panel, annotation form
+- `src/lib/review.functions.ts`: server-side review actions, each checking the
+  review passcode (`REVIEW_PASSCODE`, kept as a server secret)
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
+bun run test
 ```
 
-## Built with
+Built with React, TypeScript, Tailwind CSS, TanStack Start and Leaflet, with
+OpenStreetMap tiles. Annotations are stored in Lovable Cloud.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Licences
+
+- Code: MIT (see `LICENSE`)
+- Annotations: CC BY 4.0
+
+## Credit
+
+Prototype built for the Mozilla Foundation Fellowship application (LAS Art
+Foundation challenge: planetary observatory).
