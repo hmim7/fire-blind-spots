@@ -137,7 +137,7 @@ The prototype was built with Lovable; further development uses Claude Code.
 
 ## Author
 
-Helena (@hmim), full-stack developer in training at Zone01 Athens (Go,
+Eleni Mimarou (@hmim), full-stack developer in training at Zone01 Athens (Go,
 JavaScript).
 
 ## Licences
