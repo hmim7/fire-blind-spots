@@ -1,8 +1,10 @@
 # Roadmap
 
-- [ ] Map page: fire selector, source toggles, comparison panel, bar chart, banner, intro (early demo)
-- [ ] Lovable Cloud: annotations storage with access rules
-- [ ] Annotation form and community pins
-- [ ] Review page with server-checked passcode (waits on the passcode you enter)
-- [ ] About page, footer, LICENSE (MIT), README
-- [ ] Checks: desktop and phone, EN and EL, submit / approve / reject
+Built and checked: map with source toggles, comparison panel and bar chart, intro, EN / EL, annotation form, passcode-protected review, About page, LICENSE, README.
+
+## Open
+
+- [ ] Real perimeters and hotspots from Copernicus EMS, EFFIS, FireHub / BEYOND and data.gov.gr (waits on the Go backend; replace `getFires()`)
+- [ ] Missing figures: measurement dates and resolutions, North Evia 2021 areas, Fire Service figures (wait on the sources; shown as "to be added")
+- [ ] Review rules co-designed with communities, then real reviewer accounts instead of the passcode
+- [ ] Bilingual docs
