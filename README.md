@@ -7,6 +7,8 @@ art-science prototype, not a commercial product.
 **Status:** early prototype with illustrative placeholder data  
 **Map view:** Evros 2023 with sources compared
 
+![Evros 2023 map with illustrative source layers and reported-area comparison](docs/screenshots/map.png)
+
 ## Concept
 
 The same wildfire has different sizes depending on who measured it. The August
@@ -55,7 +57,7 @@ area) vary between sources.
 
 ### Review queue (passcode-protected)
 
-<!-- TODO: add a screenshot or short GIF of the /review page as docs/screenshots/review.png. Never include the passcode. -->
+![Passcode-protected review queue with no pending annotations](docs/screenshots/review.png)
 
 ## Honesty rules
 
