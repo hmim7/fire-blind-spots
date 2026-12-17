@@ -157,24 +157,24 @@ function placeholderPoints(
   };
 }
 
-const DATE_AND_RESOLUTION_PENDING: Localized = {
-  en: "Measurement date and resolution for this figure are to be added.",
-  el: "Η ημερομηνία μέτρησης και η ανάλυση για αυτόν τον αριθμό θα προστεθούν.",
+const RAPID_MAPPING_NOTE: Localized = {
+  en: "Rapid mapping during an active fire; perimeter may change in later updates.",
+  el: "Ταχεία χαρτογράφηση κατά τη διάρκεια ενεργής πυρκαγιάς· η περίμετρος μπορεί να αλλάξει σε μεταγενέστερες ενημερώσεις.",
+};
+
+const BURNED_AREA_NOTE: Localized = {
+  en: "Satellite-based burned-area mapping; timing and definitions may differ between sources.",
+  el: "Δορυφορική χαρτογράφηση καμένης έκτασης· ο χρόνος μέτρησης και οι ορισμοί μπορεί να διαφέρουν μεταξύ πηγών.",
 };
 
 const HOTSPOT_NOTE: Localized = {
-  en: "Hotspots mark detected heat, not burned area, so there is no area figure to compare yet.",
-  el: "Τα θερμά σημεία δείχνουν ανιχνευμένη θερμότητα, όχι καμένη έκταση, οπότε δεν υπάρχει ακόμη έκταση για σύγκριση.",
+  en: "Hotspots mark detected heat, not a burned-area perimeter.",
+  el: "Τα θερμά σημεία δείχνουν ανιχνευμένη θερμότητα, όχι την περίμετρο καμένης έκτασης.",
 };
 
 const GROUND_NOTE: Localized = {
-  en: "Figure from the Fire Service records is to be added.",
-  el: "Ο αριθμός από τα αρχεία του Πυροσβεστικού Σώματος θα προστεθεί.",
-};
-
-const ALL_PENDING: Localized = {
-  en: "Figures for this fire are to be added.",
-  el: "Οι αριθμοί για αυτή την πυρκαγιά θα προστεθούν.",
+  en: "Ground-report records; measurement details are to be added.",
+  el: "Αρχεία επίγειων αναφορών· οι λεπτομέρειες μέτρησης θα προστεθούν.",
 };
 
 const EVROS_CENTER: [number, number] = [41.03, 26.03];
@@ -195,10 +195,7 @@ const FIRES: Fire[] = [
         dateNote: { en: "during the fire", el: "κατά τη διάρκεια της πυρκαγιάς" },
         resolution: null,
         method: "satellite",
-        uncertainty: {
-          en: "Reported while the fire was still burning, as a lower bound. Resolution is to be added.",
-          el: "Αναφέρθηκε ενώ η πυρκαγιά ήταν ακόμη ενεργή, ως κατώτατο όριο. Η ανάλυση θα προστεθεί.",
-        },
+        uncertainty: RAPID_MAPPING_NOTE,
         geometry: placeholderPolygon(EVROS_CENTER, 0.13, 0.21, 0.4, "Copernicus EMS"),
         illustrative: true,
       },
@@ -211,8 +208,8 @@ const FIRES: Fire[] = [
         resolution: null,
         method: "report",
         uncertainty: {
-          en: "Figure taken from a report, with no perimeter to draw. Report date is to be added.",
-          el: "Αριθμός από έκθεση, χωρίς περίμετρο προς σχεδίαση. Η ημερομηνία της έκθεσης θα προστεθεί.",
+          en: "Report-only source, with no perimeter to draw; measurement details are to be added.",
+          el: "Πηγή μόνο από έκθεση, χωρίς περίμετρο προς σχεδίαση· οι λεπτομέρειες μέτρησης θα προστεθούν.",
         },
         geometry: null,
         illustrative: false,
@@ -225,7 +222,7 @@ const FIRES: Fire[] = [
         dateNote: null,
         resolution: null,
         method: "satellite",
-        uncertainty: DATE_AND_RESOLUTION_PENDING,
+        uncertainty: BURNED_AREA_NOTE,
         geometry: placeholderPolygon([41.035, 26.02], 0.145, 0.225, 1.9, "EFFIS"),
         illustrative: true,
       },
@@ -269,7 +266,7 @@ const FIRES: Fire[] = [
         dateNote: null,
         resolution: null,
         method: "satellite",
-        uncertainty: ALL_PENDING,
+        uncertainty: RAPID_MAPPING_NOTE,
         geometry: placeholderPolygon(EVIA_CENTER, 0.105, 0.135, 2.2, "Copernicus EMS"),
         illustrative: true,
       },
@@ -281,7 +278,7 @@ const FIRES: Fire[] = [
         dateNote: null,
         resolution: null,
         method: "satellite",
-        uncertainty: ALL_PENDING,
+        uncertainty: BURNED_AREA_NOTE,
         geometry: placeholderPolygon([38.885, 23.26], 0.118, 0.15, 0.9, "EFFIS"),
         illustrative: true,
       },
@@ -305,7 +302,7 @@ const FIRES: Fire[] = [
         dateNote: null,
         resolution: null,
         method: "ground",
-        uncertainty: ALL_PENDING,
+        uncertainty: GROUND_NOTE,
         geometry: placeholderPolygon([38.872, 23.285], 0.092, 0.12, 4.0, "Fire Service"),
         illustrative: true,
       },
